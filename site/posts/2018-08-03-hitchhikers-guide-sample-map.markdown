@@ -4,6 +4,7 @@ title:  "Hitchhiker's Guide to the Galaxy Mapped"
 date: 2018-08-03
 categories: trizbort update
 ---
+<<<<<<< HEAD
 
 _The Hitchhiker's Guide to the Galaxy_ is a 1984 interactive fiction game written by Douglas Adams and Infocom's Steve Meretzky. It became one of the most celebrated text adventures ever made—selling 59,000 copies in its first year and topping 166,000 in 1985, making it Infocom's best-selling title.
 
@@ -16,5 +17,10 @@ The game is notorious for being both maddeningly difficult and brilliantly funny
 The map to this legendary game is now available as a Trizbort.io sample map.
 
 [Open this map directly in Trizbort](/app/index.html?map=https://www.trizbort.io/app/maps/hhg.json){.btn}
+=======
+The map to one of the most famous games in text adventure gaming history, The Hitchhiker's Guide to the Galaxy, is now available as a Trizbort.io sample map.
+
+[Open this map directly in Trizbort](/app/index.html?map=https://www.trizbort.io/app/maps/hhg.json){:class="btn"}
+>>>>>>> b20baf8 (Eleventy website conversion)
 
 ![Hitchhiker's Guide to the Galaxy Adventure Map]({{ "/assets/hhg-map.png" | absolute_url }})

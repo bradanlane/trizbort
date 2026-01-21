@@ -4,6 +4,7 @@ title:  "Return to Eden"
 date: 2020-04-23
 categories: trizbort map
 ---
+<<<<<<< HEAD
 
 _Return to Eden_ is the second installment in Level 9's acclaimed Silicon Dreams trilogy, released in 1984. Following the events of _Snowball_, you play as Kim Kimberley, who has crash-landed on the planet Eden after escaping a sabotaged starship. Eden is a lush agricultural world maintained entirely by robots, but something has gone wrong: the robotic inhabitants now consider all humans to be vermin that must be exterminated.
 
@@ -17,5 +18,13 @@ Here's a map for Level 9's _Return to Eden_.
 
 [Open this map directly in Trizbort.io](/app/index.html?map=https://www.trizbort.io/app/maps/return-to-eden.json){.btn}
 
+=======
+Here's a map for Level 9's _Return to Eden_.
+
+[Open this map directly in Trizbort.io](/app/index.html?map=https://www.trizbort.io/app/maps/return-to-eden.json){:class="btn"}
+
+<!--more-->
+
+>>>>>>> b20baf8 (Eleventy website conversion)
 ![Return to Eden]({{ "/assets/return-to-eden.png" | absolute_url }})
 

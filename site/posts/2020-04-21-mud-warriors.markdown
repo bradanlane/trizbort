@@ -4,6 +4,7 @@ title:  "Mud Warriors"
 date: 2020-04-21
 categories: trizbort map
 ---
+<<<<<<< HEAD
 
 _Mud Warriors_ is a 2020 text adventure by Ryan Veeder that bills itself as "war stories from the after-school program." The game opens with prose that reads like a gritty war novel in the vein of _All Quiet on the Western Front_ or _Heart of Darkness_—except it's actually about kids playing in the mud after school.
 
@@ -17,5 +18,13 @@ Here's a map for [Mud Warriors](https://rcveeder.net/mudwarriors/).
 
 [Open this map directly in Trizbort.io](/app/index.html?map=https://www.trizbort.io/app/maps/mud-warriors.json){.btn}
 
+=======
+Here's a map for Ryan Veeder's latest game [Mud Warriors](https://rcveeder.net/mudwarriors/).
+
+[Open this map directly in Trizbort.io](/app/index.html?map=https://www.trizbort.io/app/maps/mud-warriors.json){:class="btn"}
+
+<!-- more -->
+
+>>>>>>> b20baf8 (Eleventy website conversion)
 ![Mud Warriors Map]({{ "/assets/mud-warriors.png" | absolute_url }})
 

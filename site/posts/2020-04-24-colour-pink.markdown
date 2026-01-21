@@ -4,6 +4,7 @@ title:  "The Colour Pink"
 date: 2020-04-24
 categories: trizbort map
 ---
+<<<<<<< HEAD
 
 _The Colour Pink_ is a 2005 interactive fiction game by Robert Street, written in Inform 6. It placed 6th out of 36 entries in the 2005 Interactive Fiction Competition.
 
@@ -17,6 +18,14 @@ Here's a map for _The Colour Pink_.
 
 [Open this map directly in Trizbort.io](/app/index.html?map=https://www.trizbort.io/app/maps/colour-pink.json){.btn}
 
+=======
+Here's a map for _The Colour Pink_ by Robert Street, an Inform adventure.
+
+[Open this map directly in Trizbort.io](/app/index.html?map=https://www.trizbort.io/app/maps/colour-pink.json){:class="btn"}
+
+<!--more-->
+
+>>>>>>> b20baf8 (Eleventy website conversion)
 ![The Colour Pink]({{ "/assets/colour-pink.png" | absolute_url }})
 
 
