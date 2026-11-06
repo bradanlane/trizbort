@@ -28,6 +28,7 @@ export class Connector extends Model {
   // Bends between the start and the end, in map coordinates. With bends,
   // the connector runs in straight lines from start to bend(s) to end.
   private _vertices: { x: number, y: number }[];
+  private _nameMaxWidth: number;
 
   constructor(settings: MapSettings) {
     super();
@@ -271,6 +272,15 @@ export class Connector extends Model {
 
   set labelDistance(distance: number) {
     this._labelDistance = distance;
+    this.setDirty();
+  }
+
+  get nameMaxWidth(): number {
+    return this._nameMaxWidth ?? this.map.settings.connector.nameMaxWidth;
+  }
+
+  set nameMaxWidth(width: number) {
+    this._nameMaxWidth = width;
     this.setDirty();
   }
 

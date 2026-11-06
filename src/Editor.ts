@@ -146,7 +146,7 @@ export class Editor implements Subscriber {
     // Handle pinch-to-zoom on desktop browsers:
     // - Safari emits gesture events on trackpad pinch.
     // - Chrome commonly reports pinch as ctrl+wheel.
-    App.mainHTMLCanvas.addEventListener('wheel', (e:WheelEvent) => { this.canvasMouseWheel(e) }, { passive: false }, { passive: false });
+    App.mainHTMLCanvas.addEventListener('wheel', (e:WheelEvent) => { this.canvasMouseWheel(e) }, { passive: false });
     App.mainHTMLCanvas.addEventListener('gesturestart', (e: Event) => { this.canvasGestureStart(e as GestureEventLike); }, { passive: false } );
     App.mainHTMLCanvas.addEventListener('gesturechange', (e: Event) => { this.canvasGestureChange(e as GestureEventLike); }, { passive: false } );
     App.mainHTMLCanvas.addEventListener('gestureend', (e: Event) => { this.canvasGestureEnd(e); }, { passive: false } );
@@ -1279,7 +1279,7 @@ export class Editor implements Subscriber {
   // turn Shift+wheel into horizontal scrolling, so a mouse wheel then pans
   // sideways; a trackpad pans in any direction.)
   canvasMouseWheel(e: WheelEvent) {
-    if(e.ctrlKey) {
+  if(e.ctrlKey) {
       e.preventDefault();
       const zoomFactor = Math.exp(-e.deltaY * Editor.WHEEL_PINCH_SENSITIVITY);
       const { x, y } = this.findMouseCoordinatesFromClient(e.clientX, e.clientY);
@@ -1747,36 +1747,52 @@ export class Editor implements Subscriber {
     this.refresh(true);
   }
 
-  cmdZoomIn() {
+cmdZoomIn() {
+    let oldZoom = App.zoom;
     if(App.zoom < 1) {
-      if(this.hasCapturedMousePosition()) {
-        this.applyZoomAtWorldPoint(App.zoom * Values.ZOOM_FRACTION, this.mouseX, this.mouseY);
-      } else {
-        this.applyZoomAtWorldPoint(App.zoom * Values.ZOOM_FRACTION);
-      }
+      App.zoom = App.zoom * Values.ZOOM_FRACTION;
     } else {
-      if(this.hasCapturedMousePosition()) {
-        this.applyZoomAtWorldPoint(App.zoom + Values.ZOOM_ADDITIVE, this.mouseX, this.mouseY);
-      } else {
-        this.applyZoomAtWorldPoint(App.zoom + Values.ZOOM_ADDITIVE);
-      }
+      App.zoom += Values.ZOOM_ADDITIVE;
     }
+    // Clamp zoom level
+    if(App.zoom >= 10) App.zoom = 10;
+    if(App.zoom <= 0.1) App.zoom = 0.1;
+    // Keep the world point under the mouse cursor fixed during zoom.
+    if(this.mouseX === -100 && this.mouseY === -100) {
+      // Fallback when no mouse position has been captured yet.
+      App.centerX = App.centerX * App.zoom / oldZoom;
+      App.centerY = App.centerY * App.zoom / oldZoom;
+    } else {
+      const zoomDelta = oldZoom - App.zoom;
+      App.centerX += this.mouseX * zoomDelta * App.devicePixelRatio;
+      App.centerY += this.mouseY * zoomDelta * App.devicePixelRatio;
+    }
+    this.updateZoomPercentage();
+    this.refresh(true);
   }
 
   cmdZoomOut() {
+    let oldZoom = App.zoom;
     if(App.zoom <= 1) {
-      if(this.hasCapturedMousePosition()) {
-        this.applyZoomAtWorldPoint(App.zoom / Values.ZOOM_FRACTION, this.mouseX, this.mouseY);
-      } else {
-        this.applyZoomAtWorldPoint(App.zoom / Values.ZOOM_FRACTION);
-      }
+      App.zoom = App.zoom / Values.ZOOM_FRACTION;
     } else {
-      if(this.hasCapturedMousePosition()) {
-        this.applyZoomAtWorldPoint(App.zoom - Values.ZOOM_ADDITIVE, this.mouseX, this.mouseY);
-      } else {
-        this.applyZoomAtWorldPoint(App.zoom - Values.ZOOM_ADDITIVE);
-      }
+      App.zoom -= Values.ZOOM_ADDITIVE;
     }
+    // Clamp zoom level
+    if(App.zoom >= 10) App.zoom = 10;
+    if(App.zoom <= 0.1) App.zoom = 0.1;
+    // Keep the world point under the mouse cursor fixed during zoom.
+    if(this.mouseX === -100 && this.mouseY === -100) {
+      // Fallback when no mouse position has been captured yet.
+      App.centerX = App.centerX * App.zoom / oldZoom;
+      App.centerY = App.centerY * App.zoom / oldZoom;
+    } else {
+      const zoomDelta = oldZoom - App.zoom;
+      App.centerX += this.mouseX * zoomDelta * App.devicePixelRatio;
+      App.centerY += this.mouseY * zoomDelta * App.devicePixelRatio;
+    }
+    this.updateZoomPercentage();
+    this.refresh(true);
   }
 
   cmdZoomNormal() {
