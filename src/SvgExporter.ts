@@ -2,6 +2,7 @@ import { Map, Box, Room, Note, Block, Connector } from "./models";
 import { connectorCrossings, connectorMiddle, pointAlong } from "./util/ConnectorGeometry";
 import { Direction, LineStyle, RoomShape, ConnectorType, Values } from "./enums";
 import { MarkdownParser, TextSegment } from "./util/MarkdownParser";
+import { TextAlign } from "./drawing/IScreen";
 import { DrawContext } from "./drawing/drawContext";
 
 //
@@ -707,6 +708,12 @@ export class SvgExporter {
     const cx = note.x + note.width / 2;
     const cy = note.y + note.height / 2;
 
+	// TODO implement alignment based on note.alignment
+	/*	code from branch which has not yet be merged into upstream
+    const noteTextAlign = this.map.settings.note.alignment;
+    const textAnchor = noteTextAlign === TextAlign.Left ? 'start' : noteTextAlign === TextAlign.Right ? 'end' : 'middle';
+    const textX = noteTextAlign === TextAlign.Left ? note.x : noteTextAlign === TextAlign.Right ? note.x + note.width : note.x + note.width / 2;
+	*/
     // Word-wrapped to the note's width, as NoteView draws it (Canvas.drawText)
     parts.push(this.renderWrappedText(note.text, cx, cy, note.width, fontSize, fontFamily, note.textColor));
 
