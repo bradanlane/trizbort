@@ -349,7 +349,7 @@ export class Editor implements Subscriber {
     let savedJSON = localStorage.getItem('map');
     if(savedJSON) {
       try {
-        App.map = MapJSON.load(savedJSON);
+        App.setMap(MapJSON.load(savedJSON));
         // This is what local storage holds: no need to save it until it changes.
         this.lastSavedJSON = MapJSON.save(App.map);
         Dispatcher.notify(AppEvent.Load, null);
@@ -368,7 +368,7 @@ export class Editor implements Subscriber {
     // If nothing is specified, then no wap will be loaded.
     let mapURL = this.getParameterByName('map');
     if(mapURL) this.fetchFile(mapURL, (data) => {
-      App.map = MapJSON.load(data);
+      App.setMap(MapJSON.load(data));
       // Broadcast that we've loaded a new map:
       Dispatcher.notify(AppEvent.Load, null);        
     });
