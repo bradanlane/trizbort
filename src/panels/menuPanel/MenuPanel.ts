@@ -96,16 +96,41 @@ export class MenuPanel extends Panel {
     if(f) elem.addEventListener('click', f);
     elem.addEventListener('click', () => { elem.classList.toggle('open') });
   }
+  
+  private createMenuGroup(selector: string) {
+    let elem: HTMLElement = document.querySelector(selector);
+    elem.addEventListener('click', (e: Event) => {
+      // Remove open class from all groups:
+      let groups = this.elem.querySelectorAll(".menugroup");
+      for (let i = 0; i < groups.length; i++) {
+        groups[i].classList.remove('open');
+      }
+      // Add open class to clicked group:
+      elem.parentElement.classList.add('open');
+    });
+  }
 
-  actionExportPNG() {
-    new PngExporter(App.map).export();
+  async actionExportPNG() {
     this.close();
+    const exported = await new PngExporter(App.map).export();
+
+    if((App.map.settings.grid.backgroundUrl || '').trim() && !exported) {
+      IdToast.toast('The map\'s background image was not included in the export because the source does not allow cross-origin access.');
+      return;
+    }
+
     IdToast.toast("Map exported as PNG.");
   }
 
-  actionExportSvg() {
-    new SvgExporter(App.map).export();
+  async actionExportSvg() {
     this.close();
+    const exported = await new SvgExporter(App.map).export();
+
+    if((App.map.settings.grid.backgroundUrl || '').trim() && !exported) {
+      IdToast.toast('The map\'s background image was not included in the export because the source does not allow cross-origin access.');
+      return;
+    }
+
     IdToast.toast("Map exported as SVG.");
   }
 
