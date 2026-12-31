@@ -81,7 +81,7 @@ export class IdColorPicker extends Control {
         this.addToRecent(Values.COLORS_STANDARD[i]);
         this.pickColor(Values.COLORS_STANDARD[i]); 
       })
-    }    
+    }
 
     // Draw colors into canvases:
     this.drawHue();
@@ -132,6 +132,11 @@ export class IdColorPicker extends Control {
     // Shift the new color into the front of the list
     // of recent colors.
     let recentColors = IdColorPicker.getRecentColors();
+	// don't add the color if it is from the standard colors
+	// why waste a slot for a color that is already in the standard colors?
+	if(Values.COLORS_STANDARD.includes(color)) {
+		return;
+	}
     recentColors.unshift(color);
     IdColorPicker.setRecentColors(recentColors);
   }  
