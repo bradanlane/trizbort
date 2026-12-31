@@ -118,6 +118,9 @@ export class ConnectorView extends View {
   }
 
   draw(canvas: IScreen, hover: boolean) {
+	const NEAR_OFFSET = 0.05;	// was 0.1;
+	const FAR_OFFSET = 0.95;	// was0.9
+
     var dockStartX: number = this.connector.startX;
     var dockStartY: number = this.connector.startY;
     var dockEndX: number = this.connector.endX;
@@ -167,10 +170,10 @@ export class ConnectorView extends View {
       var { x: dockEndX, y: dockEndY, dx: endX, dy: endY } = this.dockToPoints(this.connector.dockEnd, this.connector.endDir);
     }
 
-    arrow1x = startX + (endX - startX) * 0.1;
-    arrow1y = startY + (endY - startY) * 0.1;
-    arrow2x = startX + (endX - startX) * 0.9;
-    arrow2y = startY + (endY - startY) * 0.9;
+    arrow1x = startX + (endX - startX) * NEAR_OFFSET;
+    arrow1y = startY + (endY - startY) * NEAR_OFFSET;
+    arrow2x = startX + (endX - startX) * FAR_OFFSET;
+    arrow2y = startY + (endY - startY) * FAR_OFFSET;
     arrow1a = arrow2a = centera = Math.atan2(endY - startY, endX - startX);
     centerx = startX + (endX - startX) * 0.5;
     centery = startY + (endY - startY) * 0.5;    
@@ -198,10 +201,10 @@ export class ConnectorView extends View {
         let r = this.getRectBezier3(startX, startY, cp1x, cp1y, cp2x, cp2y, endX, endY);
         this.clearRegion.maximize(r);
 
-        var {x:arrow1x, y:arrow1y} = canvas.getBezierXY(0.1, startX, startY, cp1x, cp1y, cp2x, cp2y, endX, endY);
-        var arrow1a = canvas.getBezierAngle(0.1, startX, startY, cp1x, cp1y, cp2x, cp2y, endX, endY);
-        var {x:arrow2x, y:arrow2y} = canvas.getBezierXY(0.9, startX, startY, cp1x, cp1y, cp2x, cp2y, endX, endY);
-        var arrow2a = canvas.getBezierAngle(0.9, startX, startY, cp1x, cp1y, cp2x, cp2y, endX, endY);
+        var {x:arrow1x, y:arrow1y} = canvas.getBezierXY(NEAR_OFFSET, startX, startY, cp1x, cp1y, cp2x, cp2y, endX, endY);
+        var arrow1a = canvas.getBezierAngle(NEAR_OFFSET, startX, startY, cp1x, cp1y, cp2x, cp2y, endX, endY);
+        var {x:arrow2x, y:arrow2y} = canvas.getBezierXY(FAR_OFFSET, startX, startY, cp1x, cp1y, cp2x, cp2y, endX, endY);
+        var arrow2a = canvas.getBezierAngle(FAR_OFFSET, startX, startY, cp1x, cp1y, cp2x, cp2y, endX, endY);
         var {x:centerx, y:centery} = canvas.getBezierXY(0.5, startX, startY, cp1x, cp1y, cp2x, cp2y, endX, endY);
         var centera = canvas.getBezierAngle(0.5, startX, startY, cp1x, cp1y, cp2x, cp2y, endX, endY);
       } else {
@@ -228,10 +231,10 @@ export class ConnectorView extends View {
         let r = this.getRectBezier2(startX, startY, cp1x, cp1y, endX, endY);
         this.clearRegion.maximize(r);
 
-        var {x:arrow1x, y:arrow1y} = canvas.getQuadraticXY(0.1, startX, startY, cp1x, cp1y, endX, endY);
-        var arrow1a = canvas.getQuadraticAngle(0.1, startX, startY, cp1x, cp1y, endX, endY);
-        var {x:arrow2x, y:arrow2y} = canvas.getQuadraticXY(0.9, startX, startY, cp1x, cp1y, endX, endY);
-        var arrow2a = canvas.getQuadraticAngle(0.9, startX, startY, cp1x, cp1y, endX, endY);
+        var {x:arrow1x, y:arrow1y} = canvas.getQuadraticXY(NEAR_OFFSET, startX, startY, cp1x, cp1y, endX, endY);
+        var arrow1a = canvas.getQuadraticAngle(NEAR_OFFSET, startX, startY, cp1x, cp1y, endX, endY);
+        var {x:arrow2x, y:arrow2y} = canvas.getQuadraticXY(FAR_OFFSET, startX, startY, cp1x, cp1y, endX, endY);
+        var arrow2a = canvas.getQuadraticAngle(FAR_OFFSET, startX, startY, cp1x, cp1y, endX, endY);
         var {x:centerx, y:centery} = canvas.getQuadraticXY(0.5, startX, startY, cp1x, cp1y, endX, endY);
         var centera = canvas.getQuadraticAngle(0.5, startX, startY, cp1x, cp1y, endX, endY);
       } else {
@@ -253,10 +256,10 @@ export class ConnectorView extends View {
         canvas.bezier2(startX, startY, cp1x, cp1y, endX, endY);
         this.clearRegion = this.getRectBezier2(startX, startY, cp1x, cp1y, endX, endY);
 
-        var {x:arrow1x, y:arrow1y} = canvas.getQuadraticXY(0.1, startX, startY, cp1x, cp1y, endX, endY);
-        var arrow1a = canvas.getQuadraticAngle(0.1, startX, startY, cp1x, cp1y, endX, endY);
-        var {x:arrow2x, y:arrow2y} = canvas.getQuadraticXY(0.9, startX, startY, cp1x, cp1y, endX, endY);
-        var arrow2a = canvas.getQuadraticAngle(0.9, startX, startY, cp1x, cp1y, endX, endY);        
+        var {x:arrow1x, y:arrow1y} = canvas.getQuadraticXY(NEAR_OFFSET, startX, startY, cp1x, cp1y, endX, endY);
+        var arrow1a = canvas.getQuadraticAngle(NEAR_OFFSET, startX, startY, cp1x, cp1y, endX, endY);
+        var {x:arrow2x, y:arrow2y} = canvas.getQuadraticXY(FAR_OFFSET, startX, startY, cp1x, cp1y, endX, endY);
+        var arrow2a = canvas.getQuadraticAngle(FAR_OFFSET, startX, startY, cp1x, cp1y, endX, endY);        
         var {x:centerx, y:centery} = canvas.getQuadraticXY(0.5, startX, startY, cp1x, cp1y, endX, endY);
         var centera = canvas.getQuadraticAngle(0.5, startX, startY, cp1x, cp1y, endX, endY);        
       } else {
@@ -289,6 +292,7 @@ export class ConnectorView extends View {
     if(this.connector.oneWay) {
       canvas.fillStyle(this.selected ? Values.COLOR_SELECTED : (hover ? Values.COLOR_HOVER : this.connector.color));
       this.drawArrow(canvas, arrow1x, arrow1y, arrow1a);
+      this.drawArrow(canvas, centerx, centery, centera);
       this.drawArrow(canvas, arrow2x, arrow2y, arrow2a);
     }
 
