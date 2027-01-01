@@ -28,5 +28,10 @@
     "vite": "^6.4.1",
     "vite-plugin-pwa": "^1.1.0",
     "vite-plugin-static-copy": "^3.1.5"
+  },
+  "allowScripts": {
+    "core-js@3.47.0": true,
+    "esbuild@0.25.12": true,
+    "fsevents@2.3.3": true
   }
 }
