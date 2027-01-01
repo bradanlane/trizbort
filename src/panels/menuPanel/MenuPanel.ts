@@ -276,7 +276,7 @@ export class MenuPanel extends Panel {
                 </tr>
                 <tr>
                   <td><kbd>Ctrl/⌘</kbd><kbd>F</kbd></td>
-                  <td>Find room</td>
+                  <td>Find room or note</td>
                 </tr>
                 <tr>
                   <td><kbd>Ctrl/⌘</kbd><kbd>C</kbd></td>

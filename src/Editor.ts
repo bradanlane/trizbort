@@ -1499,6 +1499,15 @@ export class Editor implements Subscriber {
     }
   }
 
+  private selectNote(note: Note) {
+    let view = this.views.find(view => view.getModel() === note);
+    if (view) {
+      App.selection.unselectAll();
+      App.selection.add([view]);
+      view.select();
+    }
+  }
+
   private createRoomConnectedTo(
     room: Room,
     placeDir: Direction,
@@ -1851,7 +1860,7 @@ cmdZoomIn() {
       this.ctrlSearch.parentElement.classList.remove('no-match');
     });
     document.getElementById('control-search-button').addEventListener('click', () => { this.cmdSearch(); });
-    this.setupStatusTooltip('control-search-button', 'Find room (Ctrl/⌘+F)');
+    this.setupStatusTooltip('control-search-button', 'Find room or note (Ctrl/⌘+F)');
 
     // Ctrl+F focuses the search box from anywhere in the app.
     document.addEventListener('keydown', (e: KeyboardEvent) => {
@@ -1876,11 +1885,13 @@ cmdZoomIn() {
     const query = this.normalizeSearchText(this.ctrlSearch.value.trim());
     if(query === '') return;
 
-    const matches = App.map.rooms
-      .filter(room =>
-        this.normalizeSearchText(room.name).includes(query) ||
-        this.normalizeSearchText(room.subtitle).includes(query))
-      .sort((a, b) => (a.y - b.y) || (a.x - b.x));
+	// experiment with extending search to rooms and notes
+	// get all rooms and notes for searching
+	const matches = App.map.elements
+		.filter((model) => 
+							(model instanceof Room && (this.normalizeSearchText(model.name).includes(query) || this.normalizeSearchText(model.subtitle).includes(query))) ||
+		 					(model instanceof Note && (this.normalizeSearchText(model.text).includes(query)))
+		).sort((a, b) => (a.y - b.y) || (a.x - b.x));
 
     if(matches.length === 0) {
       this.lastSearchRoom = null;
@@ -1896,12 +1907,18 @@ cmdZoomIn() {
     // Continue after the previous match. If that room no longer matches
     // (or no longer exists), indexOf returns -1 and we start at the first.
     const index = (matches.indexOf(this.lastSearchRoom) + 1) % matches.length;
-    const room = matches[index];
-    this.lastSearchRoom = room;
+    const match = matches[index];
+    this.lastSearchRoom = match;
     this.ctrlSearchCount.textContent = `${index + 1}/${matches.length}`;
 
-    this.selectRoom(room);
-    this.centerOn(room.x + room.width / 2, room.y + room.height / 2);
+	// if the selected match is a connector, select it differently
+	if (match instanceof Room) {
+      this.selectRoom(match);
+      this.centerOn(match.x + match.width / 2, match.y + match.height / 2);
+    } else { // Note
+      this.selectNote(match);
+      this.centerOn(match.x + match.width / 2, match.y + match.height / 2);
+    }
   }
 
   //
