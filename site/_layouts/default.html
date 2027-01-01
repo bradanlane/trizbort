@@ -1,21 +1,19 @@
 <!DOCTYPE html>
-<<<<<<< HEAD
 <html lang="{{ lang | default: site.lang | default: "en" }}" data-theme="dark">
-=======
-<html lang="{{ lang | default: site.lang | default: "en" }}">
->>>>>>> b20baf8 (Eleventy website conversion)
 
   {% include "head.html" %}
 
   <body>
 
-<<<<<<< HEAD
-    <div class="post-banner">
+    <div class="post-banner" id="post-banner">
       {% include "header.html" %}
     </div>
-=======
-    {% include "header.html" %}
->>>>>>> b20baf8 (Eleventy website conversion)
+    <script>
+      const heroes = ['/assets/hero1.jpg', '/assets/hero2.jpg', '/assets/hero3.jpg'];
+      const hero = heroes[Math.floor(Math.random() * heroes.length)];
+      document.getElementById('post-banner').style.backgroundImage =
+        `linear-gradient(to bottom, transparent 70%, var(--pico-background-color) 100%), url('${hero}')`;
+    </script>
 
     <main class="container post-content-box">
       {{ content }}

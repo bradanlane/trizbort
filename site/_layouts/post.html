@@ -1,7 +1,6 @@
 ---
 layout: default
 ---
-<<<<<<< HEAD
 <article itemscope itemtype="http://schema.org/BlogPosting">
   <header>
     <h1 itemprop="name headline">{{ title | escape }}</h1>
@@ -15,28 +14,11 @@ layout: default
         {%- endif -%}
       </small>
     </p>
-=======
-<article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
-
-  <header class="post-header">
-    <h1 class="post-title p-name" itemprop="name headline">{{ title | escape }}</h1>
-    <p class="post-meta">
-      <time class="dt-published" datetime="{{ date | date_to_xmlschema }}" itemprop="datePublished">
-        {{ date | date: "%b %-d, %Y" }}
-      </time>
-      {%- if author -%}
-        • <span itemprop="author" itemscope itemtype="http://schema.org/Person"><span class="p-author h-card" itemprop="name">{{ author }}</span></span>
-      {%- endif -%}</p>
->>>>>>> b20baf8 (Eleventy website conversion)
   </header>
 
   <div itemprop="articleBody">
     {{ content }}
   </div>
 
-<<<<<<< HEAD
   <a href="{{ page.url | relative_url }}" hidden></a>
-=======
-  <a class="u-url" href="{{ page.url | relative_url }}" hidden></a>
->>>>>>> b20baf8 (Eleventy website conversion)
 </article>

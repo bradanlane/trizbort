@@ -2,6 +2,7 @@
 layout: post
 title:  "New features and bugfixes"
 date: 2020-05-12
+date: 2020-05-12
 categories: trizbort update
 ---
 Over the last week, new features were added to Trizbort.io with help from dfabulich and Paolo Sfredda. 
@@ -20,11 +21,7 @@ These include:
 * Clicking a connector dot previously created a very small connector. Now, a connector is only created when you actually drag the mouse.
 * New render settings were added for hand-drawn line styles, font type, and font size.
 
-<<<<<<< HEAD
 [Try it out!](/app/index.html){.btn}
-=======
-[Try it out!](/app/index.html){:class="btn"}
->>>>>>> b20baf8 (Eleventy website conversion)
 
 
 

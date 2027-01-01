@@ -6,10 +6,6 @@ node_modules/
 
 # Cache files
 .sass-cache/
-<<<<<<< HEAD
-=======
-.jekyll-metadata
->>>>>>> b20baf8 (Eleventy website conversion)
 
 # Generated CSS (from SCSS)
 assets/main.css

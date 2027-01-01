@@ -2,12 +2,7 @@ const { DateTime } = require("luxon");
 const markdownIt = require("markdown-it");
 const markdownItAttrs = require("markdown-it-attrs");
 const syntaxHighlight = require("@11ty/eleventy-plugin-syntaxhighlight");
-<<<<<<< HEAD
-// v3 of the RSS plugin is an ES module: take the plugin by name.
-const { rssPlugin: pluginRss } = require("@11ty/eleventy-plugin-rss");
-=======
 const pluginRss = require("@11ty/eleventy-plugin-rss");
->>>>>>> b20baf8 (Eleventy website conversion)
 
 module.exports = function(eleventyConfig) {
   // Plugins
@@ -18,16 +13,9 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addPassthroughCopy("assets/*.png");
   eleventyConfig.addPassthroughCopy("assets/*.jpg");
   eleventyConfig.addPassthroughCopy("assets/*.svg");
-<<<<<<< HEAD
   eleventyConfig.addPassthroughCopy("assets/*.ico");
   eleventyConfig.addPassthroughCopy("assets/custom.css");
   eleventyConfig.addPassthroughCopy("app");
-  eleventyConfig.addPassthroughCopy("favicon.ico");
-  eleventyConfig.addPassthroughCopy("robots.txt");
-=======
-  eleventyConfig.addPassthroughCopy("assets/main.css");
-  eleventyConfig.addPassthroughCopy("app");
->>>>>>> b20baf8 (Eleventy website conversion)
 
   // Markdown configuration with attributes support (for {:class="btn"} syntax)
   const md = markdownIt({
@@ -100,7 +88,6 @@ module.exports = function(eleventyConfig) {
     return str.substring(0, length) + "...";
   });
 
-<<<<<<< HEAD
   // Excerpt filter - extracts content before <!--more--> tag
   eleventyConfig.addFilter("excerpt", (content) => {
     if (!content) return "";
@@ -109,8 +96,6 @@ module.exports = function(eleventyConfig) {
     return match[0] || content;
   });
 
-=======
->>>>>>> b20baf8 (Eleventy website conversion)
   // Size filter for arrays
   eleventyConfig.addFilter("size", (arr) => {
     if (!arr) return 0;
@@ -124,12 +109,6 @@ module.exports = function(eleventyConfig) {
     });
   });
 
-<<<<<<< HEAD
-=======
-  // Watch for SCSS changes (for dev server)
-  eleventyConfig.addWatchTarget("./_sass/");
-
->>>>>>> b20baf8 (Eleventy website conversion)
   // Add .markdown as an alias for .md
   eleventyConfig.addExtension("markdown", {
     key: "md"

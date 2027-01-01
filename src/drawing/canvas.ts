@@ -420,37 +420,19 @@ export class Canvas implements IScreen {
     if(maxWidth < 50) maxWidth = 50;
     let lines: Array<string> = new Array<string>();
 
-    // First split by explicit line breaks
-    const paragraphs = text.split('\n');
-
-    for (const paragraph of paragraphs) {
-      const trimmed = paragraph.trim();
-      if (trimmed === '') {
-        // Preserve empty lines
-        lines.push('');
-        continue;
+    for(var n = 0; n < words.length; n++) {
+      var testLine = line + words[n] + ' ';
+      var metrics = this.ctx.measureText(testLine);
+      var testWidth = metrics.width * App.devicePixelRatio;
+      if (testWidth > maxWidth && n > 0) {
+        lines.push(line.trim());
+        line = words[n] + ' ';
       }
-
-      // Word-wrap each paragraph
-      const words = trimmed.split(' ');
-      let line: string = '';
-
-      for (let n = 0; n < words.length; n++) {
-        const testLine = line + words[n] + ' ';
-        const metrics = this.ctx.measureText(testLine);
-        // measureText works in the context's own units, which are map units
-        // (Canvas.scale already includes the device pixel ratio).
-        const testWidth = metrics.width;
-        if (testWidth > maxWidth && n > 0) {
-          lines.push(line.trim());
-          line = words[n] + ' ';
-        } else {
-          line = testLine;
-        }
+      else {
+        line = testLine;
       }
-      lines.push(line.trim());
     }
-
+    lines.push(line.trim());
     return lines;
   }
 
@@ -494,92 +476,6 @@ export class Canvas implements IScreen {
     }
 
     return this;
-  }
-
-  // Word wrap segments to fit within maxWidth
-  private wrapSegments(segments: TextSegment[], maxWidth: number, fontSize: number, font: string): TextSegment[][] {
-    if (maxWidth < 50) maxWidth = 50;
-
-    const lines: TextSegment[][] = [];
-    let currentLine: TextSegment[] = [];
-    let currentWidth = 0;
-
-    for (const segment of segments) {
-      // Set font for measuring
-      this.ctx.font = this.getFontString(fontSize, font, segment.bold, segment.italic);
-
-      const words = segment.text.split(' ');
-
-      for (let i = 0; i < words.length; i++) {
-        const word = words[i];
-        const wordWithSpace = i < words.length - 1 ? word + ' ' : word;
-        // In map units already (see above): no device pixel ratio here.
-        const wordWidth = this.ctx.measureText(wordWithSpace).width;
-
-        if (currentWidth + wordWidth > maxWidth && currentLine.length > 0) {
-          // Start new line
-          lines.push(currentLine);
-          currentLine = [];
-          currentWidth = 0;
-        }
-
-        // Add word to current line
-        if (currentLine.length > 0) {
-          const lastSeg = currentLine[currentLine.length - 1];
-          if (lastSeg.bold === segment.bold && lastSeg.italic === segment.italic) {
-            // Same formatting, append to last segment
-            lastSeg.text += (lastSeg.text.endsWith(' ') || lastSeg.text === '' ? '' : ' ') + wordWithSpace;
-          } else {
-            // Different formatting, add as new segment
-            currentLine.push({ text: wordWithSpace, bold: segment.bold, italic: segment.italic });
-          }
-        } else {
-          currentLine.push({ text: wordWithSpace, bold: segment.bold, italic: segment.italic });
-        }
-
-        currentWidth += wordWidth;
-      }
-    }
-
-    // Add remaining line
-    if (currentLine.length > 0) {
-      lines.push(currentLine);
-    }
-
-    // Trim trailing spaces from last segment of each line
-    for (const line of lines) {
-      if (line.length > 0) {
-        line[line.length - 1].text = line[line.length - 1].text.trimEnd();
-      }
-    }
-
-    return lines.length > 0 ? lines : [[{ text: '', bold: false, italic: false }]];
-  }
-
-  // Render segments at xPos, yPos with configurable alignment.
-  private renderSegments(segments: TextSegment[], xPos: number, yPos: number, fontSize: number, font: string, align: TextAlign): void {
-    // Calculate total width for alignment.
-    let totalWidth = 0;
-    const widths: number[] = [];
-
-    for (const segment of segments) {
-      this.ctx.font = this.getFontString(fontSize, font, segment.bold, segment.italic);
-      const w = this.ctx.measureText(segment.text).width;
-      widths.push(w);
-      totalWidth += w;
-    }
-
-    let currentX = xPos;
-    if(align === TextAlign.Center) currentX = xPos - totalWidth / 2;
-    if(align === TextAlign.Right) currentX = xPos - totalWidth;
-    this.textBaseline(TextBaseline.Middle);
-
-    for (let i = 0; i < segments.length; i++) {
-      const segment = segments[i];
-      this.ctx.font = this.getFontString(fontSize, font, segment.bold, segment.italic);
-      this.ctx.fillText(segment.text, currentX, yPos);
-      currentX += widths[i];
-    }
   }
 
   drawTextBottom(x: number, y: number, width: number, height: number, fontSize: number, font: string, text: string): IScreen {
