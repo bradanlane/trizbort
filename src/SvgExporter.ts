@@ -54,8 +54,9 @@ export class SvgExporter {
   //
   // Export the current map to an SVG file.
   //
-  public async export() {
+  public async export(): Promise<boolean> {
     this.download(await this.createSvg());
+    return !this.backgroundExportFailed;
   }
 
   //

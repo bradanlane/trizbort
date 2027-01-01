@@ -1508,6 +1508,15 @@ export class Editor implements Subscriber {
     }
   }
 
+  private selectConnector(connector: Connector) {
+    let view = this.views.find(view => view.getModel() === connector);
+    if (view) {
+      App.selection.unselectAll();
+      App.selection.add([view]);
+      view.select();
+    }
+  }
+
   private createRoomConnectedTo(
     room: Room,
     placeDir: Direction,
@@ -1860,7 +1869,7 @@ cmdZoomIn() {
       this.ctrlSearch.parentElement.classList.remove('no-match');
     });
     document.getElementById('control-search-button').addEventListener('click', () => { this.cmdSearch(); });
-    this.setupStatusTooltip('control-search-button', 'Find room or note (Ctrl/⌘+F)');
+    this.setupStatusTooltip('control-search-button', 'Find text (Ctrl/⌘+F)');
 
     // Ctrl+F focuses the search box from anywhere in the app.
     document.addEventListener('keydown', (e: KeyboardEvent) => {
@@ -1885,12 +1894,14 @@ cmdZoomIn() {
     const query = this.normalizeSearchText(this.ctrlSearch.value.trim());
     if(query === '') return;
 
-	// experiment with extending search to rooms and notes
-	// get all rooms and notes for searching
+	// extending search to room name, subtitle, and description; notes text, and connector names
+	// 
+	// note: the sorting by x:y doesn't work for connectors so they will be our of order
 	const matches = App.map.elements
 		.filter((model) => 
-							(model instanceof Room && (this.normalizeSearchText(model.name).includes(query) || this.normalizeSearchText(model.subtitle).includes(query))) ||
-		 					(model instanceof Note && (this.normalizeSearchText(model.text).includes(query)))
+							(model instanceof Room && (this.normalizeSearchText(model.name).includes(query) || this.normalizeSearchText(model.subtitle).includes(query) || this.normalizeSearchText(model.description).includes(query))) ||
+		 					(model instanceof Note && (this.normalizeSearchText(model.text).includes(query))) ||
+							(model instanceof Connector && (this.normalizeSearchText(model.name).includes(query)))
 		).sort((a, b) => (a.y - b.y) || (a.x - b.x));
 
     if(matches.length === 0) {
@@ -1915,9 +1926,18 @@ cmdZoomIn() {
 	if (match instanceof Room) {
       this.selectRoom(match);
       this.centerOn(match.x + match.width / 2, match.y + match.height / 2);
-    } else { // Note
+    } else if (match instanceof Note) {
       this.selectNote(match);
       this.centerOn(match.x + match.width / 2, match.y + match.height / 2);
+    } else if (match instanceof Connector) {
+      this.selectConnector(match);
+	  // for some reason, start x:y can be zero even when it should not be
+	  // we use the center of teh start and end rooms as our points
+	  let points = connectorMiddle(match);
+	  // use first and last points from the connectorMiddle calculation
+	  let startPoint = points[0];
+	  let endPoint = points[points.length - 1];
+      this.centerOn((startPoint.x + endPoint.x) / 2, (startPoint.y + endPoint.y) / 2);
     }
   }
 
