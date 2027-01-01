@@ -349,15 +349,6 @@ export class Connector extends Model {
     this.setDirty();
   }
 
-  get nameMaxWidth(): number {
-    return this._nameMaxWidth ?? this.map.settings.connector.nameMaxWidth;
-  }
-
-  set nameMaxWidth(width: number) {
-    this._nameMaxWidth = width;
-    this.setDirty();
-  }
-
   /**
    * Reverse the direction of this connector. The start room becomes
    * the end room, and vice versa.
